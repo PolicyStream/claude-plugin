@@ -41,5 +41,5 @@ If nothing needs them, say so plainly: "Nothing is waiting on you in PolicyStrea
 ## Scheduling it
 
 The broker can ask their assistant to run this every week (for example Friday afternoon). Give them a line they can
-paste, such as: "Every Friday at 3 pm, give me my PolicyStream weekly review: what moved, what's stuck, and my
-priorities for next week."
+paste: "Every Friday at 3 pm, give me my PolicyStream weekly review: what moved, what's stuck, and my priorities for
+next week."

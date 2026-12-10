@@ -11,7 +11,8 @@ You are connected as one advisor (or their assistant) in one workspace. Call `ge
 who that is, whether you can only view or can also save and send, what is switched on in this workspace, which
 provinces the advisor is licensed in, and what is still to set up. Then read this guide (and the reference file for
 the step you are on) before your first send or save. `get_setup_status` has the full setup checklist
-and `get_settings` reads one settings area (the business profile, the advisor's profile, emails and their wording,
+(when `get_broker_context` shows `setup.wizard_done` false or much of setup still to do, start with the set-up
+guide's "Getting started", before anything else) and `get_settings` reads one settings area (the business profile, the advisor's profile, emails and their wording,
 client documents, the instant quote page, notifications). These three only read; nothing in them is about a client. `get_action_queue` answers "what needs me today":
 applications waiting on a client, on the advisor or on the insurer, new leads, and quotes that went nowhere, most
 pressing first. Use it when the broker asks what to work on; it is a list of prompts for them, not jobs for you to
@@ -29,7 +30,8 @@ Billing, the card, the team, sign-in security and installing Autofill are done i
 
 1. **Client file.** Every case hangs off a client file. `find_client` before you create one (`save_client`), so the
    broker doesn't end up with two files for one person. `get_client` shows the contact details, what a quote needs
-   (date of birth, sex, smoker status, province) and the client's quotes and applications.
+   (date of birth, sex, smoker status, province) and the client's quotes and applications. To go through the whole
+   book (every file, not one person), `list_clients` gives it a page at a time; never sweep `find_client` for that.
 2. **Quote.** `run_quote` prices one product and amount across insurers. Nothing is saved. Results come in price
    order only, and the tool flags critical illness prices, which come from PolicyStream's tables of each insurer's published rates rather than a live quote. It also says what it priced
    (age, sex, smoker, province, health class): check those with the broker. Some carriers may return no price; the

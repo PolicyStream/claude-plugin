@@ -95,12 +95,11 @@ broker, then the business closest to done, then one review call.
 
 ## Scheduling
 
-Offer the broker lines they can paste into their assistant's schedule:
-
-- "Every weekday at 8 am, give me my PolicyStream brief: what needs me today."
-- "Every Monday at 8 am, give me my PolicyStream business briefing."
-- "Every Friday at 3 pm, give me my PolicyStream week: what got done and what is still open."
-- "On the first working day of each month, give me my PolicyStream monthly review, then look for new business."
+Routines are offered once, in the set-up guide's "Getting started" (step 5 has the lines, the connectors each run
+needs, and what "first working day" means). Don't offer them again here. If the broker asks to schedule a routine,
+or your assistant's memory shows getting started never reached that step, use those same lines. Add ", including
+carrier and client emails in my inbox" to the daily brief's line only if the broker said yes to their email being
+read: a scheduled run can't see a yes given in another chat.
 
 A scheduled run can look things up and prepare. Anything that needs the broker's yes waits until they are in the
 chat: say what is ready for approval at the top of the brief. Keep each routine in its own chat (the daily brief, the weekly review, finding business), so every thread stays short and the broker can scroll back through one kind of work. In Claude, a PolicyStream project keeps those chats together.

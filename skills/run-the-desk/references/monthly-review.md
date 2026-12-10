@@ -40,4 +40,4 @@ weekly review for the detail.
 ## Scheduling it
 
 A line the broker can paste: "On the first working day of each month, give me my PolicyStream monthly review for
-last month."
+last month, then look for new business."

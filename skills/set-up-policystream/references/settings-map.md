@@ -20,7 +20,7 @@ The logo is set with `set_logo`.
 
 Name, title, phone, provinces licensed in (two-letter codes, for example AB and BC), contracted carriers (by
 the insurer's name as PolicyStream shows it, or its id), MGAs (their names, as the advisor writes them), privacy officer (name and email; blank means
-the advisor themselves), E and O insurance (provider, policy number, expiry date), other business activities,
+the advisor themselves), E&O insurance (provider, policy number, expiry date), other business activities,
 Google review link.
 
 - These fill the advisor's disclosure and signature. Blank provinces, carriers, MGAs or other business activities

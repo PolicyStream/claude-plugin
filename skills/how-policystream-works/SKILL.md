@@ -42,7 +42,11 @@ Billing, the card, the team, sign-in security and installing Autofill are done i
 4. **Application.** `start_application` prepares it and shows a full preview; `send_application_link` sends it. The
    client gets a secure link, answers the questions themselves and signs. Say which plan the client is applying
    for by passing `coverage` (insurer, product, amount, monthly premium, as quoted), or add it to an application
-   that already exists with `set_coverage`. PolicyStream's application is the broker's
+   that already exists with `set_coverage`. Some insurers' products can be done two ways: the client answers the
+   medical questions in their link, or has a phone interview with the insurer (a tele-interview) and gives callback
+   days and times in their link instead. `list_application_carriers` shows which products offer both. For each one
+   on the application, ask the broker which they want before you prepare it; never assume (details in
+   `references/applications.md`). PolicyStream's application is the broker's
    own fact-find and compliance record. It is not an application with an insurer, and the client is told so.
 5. **Follow-up.** `case_status` and `list_open_cases` show where each application stands. `send_reminder` nudges a
    client who hasn't finished. PolicyStream already sends one automatic reminder after 5 days unless the advisor

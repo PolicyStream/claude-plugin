@@ -20,6 +20,8 @@ documents a client can be asked to upload.
   monthly premium. It becomes the application's plan line, which the client also sees in their link. Take it from
   `run_quote` or from a quote saved with `send_quotes` (`draft` saves one without emailing the client). A quote
   you saved never marks an option as the advisor's choice, so the plan doesn't come across by itself: pass it.
+- For a product that can be done two ways: how the insurer's medical questions are done (below). Ask the broker
+  for each such product before you prepare the application.
 - Optional: client type Corporate, temporary insurance, documents to request from the client. Pick documents from
   the list by id (`requested_docs`). For one that isn't in the list, pass the label the client should see in
   `other_docs`, in the broker's words (for example an open work permit). Never stretch a listed document to cover
@@ -27,6 +29,25 @@ documents a client can be asked to upload.
 - Optional: the broker's own needs analysis, reasons-why and replacement text. Only what the broker gives you.
   Never write these yourself from guesses. They go out "client first": the client signs in the link, and the
   advisor signs in PolicyStream after the client submits. You never sign.
+
+## Medical questions: in the link or a tele-interview
+
+Some insurers let the broker choose, product by product, how the insurer's medical questions are done:
+
+- **In the link.** The client answers the insurer's medical questions themselves in their secure link, with the
+  rest of the application.
+- **Tele-interview.** The client isn't asked those questions in the link. The insurer calls the client for a phone
+  interview instead, and the client gives the days and times that suit them for the call and a callback number in
+  their link. The advisor chooses the phone interview on the insurer's e-application (Autofill picks it there).
+
+`list_application_carriers` shows it per product (`medical_questions`): `in_app_or_tele_interview` (the broker
+chooses), `tele_interview_only` (the insurer only does a phone interview for that product) or `in_app_only` (no
+phone interview offered). For every product on the application that offers both, ask the broker which they want
+before you call `start_application`, and pass it in `health_route` (`"app"` or `"tele"` per product). Never assume
+and never pick for them. If you pass nothing for such a product, PolicyStream uses its own default (in the link),
+and the preview says so with a warning: ask the broker before they confirm. The preview's `medical_questions`
+shows which route each product gets; show it to the broker with the rest. You only pass the route, never a health
+answer.
 
 ## After it's sent
 

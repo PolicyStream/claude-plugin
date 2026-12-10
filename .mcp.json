@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "policystream": {
+      "type": "http",
+      "url": "https://portal.policystream.ca/api/mcp"
+    }
+  }
+}

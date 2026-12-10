@@ -1,0 +1,23 @@
+{
+  "name": "policystream",
+  "displayName": "PolicyStream",
+  "version": "1.0.1",
+  "description": "Quoting, applications and client management for Canadian life insurance brokers: set up PolicyStream, run the daily desk, find new business and learn how PolicyStream works. Needs a PolicyStream account.",
+  "author": {
+    "name": "PolicyStream",
+    "email": "support@policystream.ca",
+    "url": "https://policystream.ca"
+  },
+  "homepage": "https://policystream.ca",
+  "repository": "https://github.com/PolicyStream/claude-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://policystream.ca/privacy/",
+  "keywords": [
+    "insurance",
+    "life insurance",
+    "broker",
+    "canada",
+    "crm"
+  ]
+}

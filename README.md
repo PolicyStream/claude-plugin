@@ -1,0 +1,44 @@
+# PolicyStream for Claude
+
+PolicyStream is quoting, applications and client management software for Canadian life insurance brokers. This
+plugin teaches Claude how to work in PolicyStream properly and connects Claude to your PolicyStream account.
+
+**You need a PolicyStream account.** The skills only work with the PolicyStream connector, which signs in to your
+own workspace. Without an account there is nothing for them to do. Sign up at https://policystream.ca.
+
+## What it contains
+
+Four skills (plain text instructions, no scripts) and one MCP server reference:
+
+- `how-policystream-works`: how quoting, applications, compliance, Autofill and carrier decisions work, and where
+  each setting lives.
+- `set-up-policystream`: set up a new workspace one area at a time (settings, logo, emails, client documents).
+- `find-business`: find new business in the broker's own book and sources, and write outreach that respects consent.
+- `run-the-desk`: the daily brief, carrier and client emails, application follow-up, meeting prep and the weekly
+  and monthly reviews.
+- `.mcp.json`: the PolicyStream MCP server at `https://portal.policystream.ca/api/mcp`, the same server as the PolicyStream connector in the
+  Claude directory, so you see one set of tools.
+
+## How to connect
+
+1. Install the plugin. Claude adds the PolicyStream connector.
+2. When Claude first uses it, choose **Connect PolicyStream**, sign in to your PolicyStream account and approve the
+   access you want (view only, or view and act). You can disconnect at any time in PolicyStream under Integrations,
+   AI assistants.
+3. Ask Claude things like "what needs me today?" or "help me set up PolicyStream".
+
+## What it runs, sends and fetches
+
+The skills run nothing. All data goes only to the PolicyStream MCP server above, over HTTPS, after you sign in, and
+only for the requests you make. Anything that saves or sends something in PolicyStream asks for your approval first.
+The plugin contains no keys and reads no credentials from your computer.
+
+## Privacy and support
+
+- Privacy policy: https://policystream.ca/privacy/
+- Support: support@policystream.ca
+
+## About this repository
+
+This repository is generated from PolicyStream's own source by a script. Don't edit it here: changes are made in
+PolicyStream and published to this repository.

@@ -1,0 +1,29 @@
+# The stages of a case
+
+PolicyStream records three things after the client submits: the case went to the insurer, the insurer's decision,
+and the day the policy was delivered. Nothing else. It doesn't track issued, in force or commission paid; never
+ask about them and never record them anywhere else instead.
+
+| Stage | What it means | What proves it | Tool |
+| --- | --- | --- | --- |
+| Sent to the carrier | The broker entered the case in the insurer's own system | The broker's word, or the insurer's acknowledgement with an application or policy number | `mark_submitted_to_carrier` |
+| Approved | The insurer offered the policy as applied for | The insurer's decision notice, or the broker's word | `record_carrier_decision` |
+| Approved with changes | Offered with a rating or an exclusion | The same; the broker also confirms they explained the change to the client | `record_carrier_decision` |
+| Declined | The insurer said no | The same | `record_carrier_decision` |
+| Postponed | The insurer will look again later | The same | `record_carrier_decision` |
+| Not taken | The client turned down the offer or withdrew | The broker's word | `record_carrier_decision` |
+| Delivered | The policy was delivered to the client | The delivery receipt, or the broker's word, with its date | `record_policy_step` |
+
+- Each is recorded only from the insurer's own notice or the broker's word, never on a guess, and only in order: a
+  decision needs the case sent to the carrier; Delivered needs Approved.
+- Approved is not delivered. A case can sit at Approved for weeks while the policy is prepared; that is normal.
+- Approved stays the decision Reports and holdings read; recording Delivered doesn't change that, and emails nobody.
+- A recorded decision can't be changed or cleared by you. If it is wrong, the broker changes it in PolicyStream.
+
+What is not a stage:
+
+- The insurer acknowledging it received the application (it may give the number for Sent to the carrier, if the
+  broker hasn't recorded it).
+- A requirement request: a medical exam, a doctor's report, a form. There is no tool for these: a task for the broker.
+- An underwriter's question. Tell the broker; it is theirs to answer with the client.
+- A commission statement. Not recorded.

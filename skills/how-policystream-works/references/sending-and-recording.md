@@ -26,6 +26,10 @@ preview. That is working as intended; don't try to work around it.
 ## Quote reports
 
 - `send_quotes` takes the insurers the broker chose. It never marks one as recommended.
+- An insurer missing from a quote isn't proof it sells nothing of that length. `run_quote`'s `no_price` gives the
+  reason for each one, and `simplified_issue_product_ids` when the insurer sells a plan of the same length under
+  Simplified issue (a 15-year term as `si15`). That is a different product, with different underwriting and pricing:
+  tell the broker so, and quote or include it only if the broker asks for it.
 - Back-dated options (`backdated`) only when the broker chose them from `run_quote` with `backdate`; the preview says which options are back-dated and the policy start date.
 - Simplified and critical illness products have levels per insurer (for example a basic and an enhanced plan). Pass
   the level the broker chose; if they didn't choose, the insurer's cheapest level is used and the preview says so.

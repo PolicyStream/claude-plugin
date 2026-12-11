@@ -3,6 +3,13 @@
 ## The shape
 
 - First, if anything is ready for the broker's yes (a reminder, a decision to record, a task), say so in one line.
+- Right under it, if their inbox is connected: "Carrier notices I couldn't place". Every insurer or MGA notice you
+  couldn't match to a case, one line each: the insurer, its number, the event and the date, the likely clients (A-
+  number and days waiting) and the question "Which client is this?". Nothing is recorded until the broker answers and
+  says yes to the preview. Leave the section out when there are none.
+- Every carrier or MGA notice since the last brief appears somewhere in it: matched ones as items below (what it
+  means and the step that is ready), unmatched ones in that section. Never leave one out because no tool records it
+  (a lapse, a missed payment, a cancellation): say what it is and offer a task.
 - Then what needs them today, most pressing first, one line each: the client, the A- or Q- number, what is waiting,
   how long it has waited, and the next step.
 - Then today's client meetings if their calendar is connected: two or three lines each.
@@ -10,7 +17,8 @@
 
 ## What to leave out
 
-- Anything already handled today: a reminder that went, a decision already recorded, a task already done.
+- Anything already handled today: a reminder that went, a decision already recorded, a task already done. A carrier
+  notice that PolicyStream already shows gets one line saying so, not a step.
 - A colleague's cases, unless the broker runs the agency (the queue names whose case it is).
 - Health details, always. Reasons and guesses: only what PolicyStream shows.
 
@@ -26,6 +34,10 @@ change anything: everything that needs a yes waits at the top of the brief until
 ## An example
 
 Ready for your yes: a reminder to Sam Lee (A-1042).
+
+Carrier notices I couldn't place:
+- UV Insurance, their number 4471203, in force on payment, Dec 10. Likely A-1029 Lena Roy (with UV 41 days) or A-1033
+  Mark Chen (with UV 22 days). Which client is this?
 
 1. A-1042, Sam Lee: hasn't finished the application, 9 days; the automatic reminder went on day 5 and arrived.
    A reminder is ready.

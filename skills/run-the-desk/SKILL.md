@@ -18,7 +18,7 @@ Bring your own context about the broker and how they like to work.
    and how long it has waited. Each item names its next step. If nothing needs them, say so: that is a good answer. If their calendar is connected, add today's client meetings with a two- or three-line summary of each (see Before a meeting).
 2. **Their inbox, if it is connected and they said yes.** Look for carrier notices and client replies since the
    last brief. For each one: what happened, which client and application (`find_client`, then `case_status`; never
-   match on a name alone), whether it really comes from the insurer, whether PolicyStream already shows it (the broker may have recorded it already: if so, say so and move on), and whether anything needs doing. Read `references/reading-carrier-emails.md` before the first one.
+   match on a name alone), whether it really comes from the insurer, whether PolicyStream already shows it (the broker may have recorded it already: if so, say so and move on), and whether anything needs doing. Every carrier or MGA notice goes in the brief, even one you can't match to a case: those go under "Carrier notices I couldn't place", with the likely clients and the question which one it is. Read `references/reading-carrier-emails.md` before the first one.
 3. **Prepare every next step.** Each is ready and waits for a yes: a reminder, a fresh link, a request
    for documents, a decision or a policy step to record, a note, a task. If there are more than about 25, group them by kind and start with the most pressing group.
 4. **Record what happened** with `add_note` and `create_task` once the broker has dealt with something. Don't add a
@@ -52,13 +52,17 @@ If the broker's meeting notes or transcript are connected to you and they said y
 
 ## Carrier news
 
-Record a stage only from the insurer's own notice or the broker's word, never on a guess. PolicyStream records three stages: submitted, the insurer's decision (approved, approved with changes, declined, postponed, not taken), and delivered. Approved is not delivered. It doesn't track issued, in force or commission paid: don't ask about them. Read `references/stages.md`.
+Record a stage only from the insurer's own notice or the broker's word, never on a guess. PolicyStream records three stages: submitted, the insurer's decision (approved, approved with changes, declined, postponed, not taken), and delivered. Approved is not delivered. It doesn't track issued, in force or commission paid as steps of their own: don't ask about them. But an issued or in-force notice means the insurer decided: if no decision is recorded, ask the broker whether it was approved as applied for or with changes, and offer `record_carrier_decision` with that. Read `references/stages.md`.
 
 - The broker submitted the case to the insurer: `mark_submitted_to_carrier`.
 - A decision (the queue may also name `mark_approved`, which records Approved only; approved, approved with changes, declined, postponed, not taken): `record_carrier_decision`, passing
   the insurer named in the notice as `carrier` so a notice matched to the wrong case is refused. Where
   an application went to two insurers, `mark_submitted_to_carrier` takes either one; don't use `set_coverage` to
   switch to an insurer that already has its own line.
+- An application that went to two insurers has a decision per insurer: its `outcome` stays empty until every line is
+  decided. Read each line's `decision` in `case_status` `policies` before offering `record_carrier_decision`, and
+  offer it only for a line still waiting (pass its `policy_id`; leave it out for the application's own line). Never tell the broker no decision is recorded when one
+  line has one.
 - Delivered (the delivery receipt): `record_policy_step`, with the date the receipt gives. Several at once (for
   example approved policies with no Delivered date yet): one `record_policy_step` with `policies`, each with its own
   date from the broker, in one preview and one yes. Never use a policy's issue date as the delivered date; the answer

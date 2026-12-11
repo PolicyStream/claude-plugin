@@ -69,7 +69,9 @@ out and the next step.
 - Where sources disagree, the insurer's own record wins for a policy's status; anything uncertain about a client is
   flagged for the broker, not guessed.
 - Run `scan_book` again after an import.
-- To look over the whole book (every file, a page at a time), use `list_clients`; `find_client` is for one person.
+- To look over the whole book (every file, a page at a time), use `list_clients`, and `get_clients` (up to 25 at a
+  time) for the details of the files you need; never `get_client` one by one across the book. `find_client` is for
+  one person.
 - Then offer, once: "Would you like me to go through your email and reconcile your book? I'll show you what's out of
   date or missing from your MGA download, and update it with your OK on each group." Only with a yes, only where you
   can read their email, and only where `get_broker_context` shows you can save. Read `references/reconciling-with-email.md`.

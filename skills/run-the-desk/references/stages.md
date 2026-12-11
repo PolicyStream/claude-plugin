@@ -11,12 +11,16 @@ ask about them and never record them anywhere else instead.
 | Approved with changes | Offered with a rating or an exclusion | The same; the broker also confirms they explained the change to the client | `record_carrier_decision` |
 | Declined | The insurer said no | The same | `record_carrier_decision` |
 | Postponed | The insurer will look again later | The same | `record_carrier_decision` |
-| Not taken | The client turned down the offer or withdrew | The broker's word | `record_carrier_decision` |
+| Not taken | The client turned down the offer or withdrew, or the file was closed because requirements never came in | The broker's word, or the insurer's or MGA's notice | `record_carrier_decision` |
 | Delivered | The policy was delivered to the client | The delivery receipt, or the broker's word, with its date | `record_policy_step` |
 
 - Each is recorded only from the insurer's own notice or the broker's word, never on a guess, and only in order: a
   decision needs the case sent to the carrier; Delivered needs Approved.
 - Approved is not delivered. A case can sit at Approved for weeks while the policy is prepared; that is normal.
+- A case that never became a policy (declined, postponed, not taken, closed for missing requirements) is recorded on
+  the application only. Never add it as a policy on file or mark a policy on file cancelled for it: a policy on file
+  says the client holds or held that policy, and the email consent rules read it.
+- Delivered is a date the broker gives, from the delivery receipt. A policy's issue date is not its delivered date.
 - Approved stays the decision Reports and holdings read; recording Delivered doesn't change that, and emails nobody.
 - A recorded decision can't be changed or cleared by you. If it is wrong, the broker changes it in PolicyStream.
 

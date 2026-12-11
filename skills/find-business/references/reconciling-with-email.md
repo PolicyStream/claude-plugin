@@ -33,7 +33,8 @@ Check both ways: what PolicyStream has against the email, and what the email has
    as a change to the file, so use the whole list when policies matter, and always for step 3.
 2. **PolicyStream to email.** For the files in the book, search the broker's email for each client (their email
    address first, then the name with something else that matches: a policy number, the insurer, the phone). For each
-   one the email has news about, check what PolicyStream has (`get_client`).
+   one the email has news about, check what PolicyStream has with `get_clients`, up to 25 files a call. Never call
+   `get_client` once per client across the book: it is slow and runs into the rate limit.
 3. **Email to PolicyStream.** Go through the insurer and MGA mail (above) and, for each client or policy it names,
    look for the file in the whole list from step 1. Someone not in it may be archived: check with `find_client`, archived
    files included, before you call them missing.
@@ -56,9 +57,16 @@ Check both ways: what PolicyStream has against the email, and what the email has
 
 ## Policy facts from a notice
 
-The status is one of `in_force`, `pending`, `lapsed` or `cancelled`. Never guess one.
+The status is one of `in_force`, `in_force_payment_missed` (in grace), `pending`, `lapsed`, `cancelled`, `matured`,
+`on_claim` or `not_recorded`, as the insurer's notice says it. Never guess one.
 
-- **Missed payment:** show it to the broker and change nothing. It isn't lapsed, and a grace period can't be set here.
+- **Missed payment:** show it to the broker. It isn't lapsed. Record `in_force_payment_missed` only when the insurer
+  says the policy is in its grace period and the broker says yes.
+- **Matured:** `matured`, for an endowment or a term that ran to its end, only when the insurer says so.
+- **An application that never became a policy** (withdrawn, declined, not taken, or closed by the insurer or MGA
+  because requirements never came in) is not a policy on file: don't add one, and don't mark a policy `cancelled` for
+  it. Where PolicyStream has the application and it was sent to the carrier, it is recorded there
+  (`record_carrier_decision`, see run-the-desk); one withdrawn before that, the broker voids in PolicyStream.
 - **Lapse notice:** `lapsed`. Its date is not the policy's end: put an `expiry_date` only where the insurer printed the
   policy's end date.
 - **Reinstatement:** `in_force`.

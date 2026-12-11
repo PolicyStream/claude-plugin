@@ -59,7 +59,14 @@ Record a stage only from the insurer's own notice or the broker's word, never on
   the insurer named in the notice as `carrier` so a notice matched to the wrong case is refused. Where
   an application went to two insurers, `mark_submitted_to_carrier` takes either one; don't use `set_coverage` to
   switch to an insurer that already has its own line.
-- Delivered (the delivery receipt): `record_policy_step`, with the date the receipt gives.
+- Delivered (the delivery receipt): `record_policy_step`, with the date the receipt gives. Several at once (for
+  example approved policies with no Delivered date yet): one `record_policy_step` with `policies`, each with its own
+  date from the broker, in one preview and one yes. Never use a policy's issue date as the delivered date; the answer
+  shows it only as a hint to ask the broker about.
+- An application that never became a policy (withdrawn, declined, not taken, or closed by the insurer or MGA because
+  requirements never came in): `record_carrier_decision` on the application (`declined`, `not_taken` or `postponed`),
+  never a policy on file and never a policy marked cancelled. That works once the case was sent to the carrier; one
+  withdrawn before that, the broker voids in PolicyStream.
 - The insurer asks for more (a medical exam, a report, a form): there is no tool for underwriting requirements.
   Make a task and tell the broker. Don't draft a client email for it.
 

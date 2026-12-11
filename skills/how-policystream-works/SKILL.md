@@ -31,7 +31,9 @@ Billing, the card, the team, sign-in security and installing Autofill are done i
 1. **Client file.** Every case hangs off a client file. `find_client` before you create one (`save_client`), so the
    broker doesn't end up with two files for one person. `get_client` shows the contact details, what a quote needs
    (date of birth, sex, smoker status, province) and the client's quotes and applications. To go through the whole
-   book (every file, not one person), `list_clients` gives it a page at a time; never sweep `find_client` for that.
+   book (every file, not one person), `list_clients` gives it a page at a time and `get_clients` the details of up to
+   25 files a call; never sweep `find_client` or `get_client` one by one for that. Every list comes a page at a time:
+   while `has_more` is true, pass `next_cursor` back as `cursor`.
 2. **Quote.** `run_quote` prices one product and amount across insurers. Nothing is saved. Results come in price
    order only, and the tool flags critical illness prices, which come from PolicyStream's tables of each insurer's published rates rather than a live quote. It also says what it priced
    (age, sex, smoker, province, health class): check those with the broker. Some carriers may return no price; the
@@ -76,13 +78,17 @@ These are there where client management is switched on for the workspace (`get_b
   tells you about with `add_policy_on_file`, or correct one with `update_policy_on_file`. Both preview first, and
   what you enter stays Check first until the advisor confirms it in PolicyStream. Never a rating, exclusion or
   health detail on a policy. Policies placed through
-  PolicyStream are added by themselves.
+  PolicyStream are added by themselves. An application that never became a policy (withdrawn, declined, not taken,
+  closed because requirements never came in) is not a policy on file: once it was sent to the carrier it is recorded
+  on the application with `record_carrier_decision`; before that, the broker voids it in PolicyStream.
 - **Households and duplicates.** Read `get_household` before grouping anyone. `create_household`,
   `add_household_member`, `set_household_relationship` and `remove_household_member` group only people the broker
   confirms belong together; each can be undone, except taking out a household's primary (previewed, no undo). `list_possible_duplicates` shows the pairs PolicyStream lists, and
   `merge_clients` merges one pair after the broker has seen its preview. A merge can't be undone.
 - **Notes and tasks.** `add_note`, `create_task` and `complete_task`. `update_task` changes an open task's date,
-  title, priority or details, or cancels it, when the broker asks.
+  title, priority or details, or cancels it, when the broker asks. Each saves at once; if the broker says one was a
+  mistake, `undo_assistant_action` with the `action_id` in its answer cancels the task, or adds a new version of the
+  note saying it was written in error (a note is never deleted).
 - **Finds.** An opportunity you save with `save_opportunity` shows on the AI Assistant tab of the Leads page (the
   tab is there only while there are open finds) and on the client's file, Check first until the broker confirms it.
   To look for business, use the find-business guide; for the daily routine, run-the-desk.

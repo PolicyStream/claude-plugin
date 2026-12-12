@@ -1,7 +1,7 @@
 {
   "name": "policystream",
   "displayName": "PolicyStream",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Quoting, applications and client management for Canadian life insurance brokers: set up PolicyStream, run the daily desk, find new business and learn how PolicyStream works. Needs a PolicyStream account.",
   "author": {
     "name": "PolicyStream",

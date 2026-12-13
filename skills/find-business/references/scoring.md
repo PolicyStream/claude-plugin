@@ -3,7 +3,7 @@
 Gates first. An item that fails a gate is not on the list.
 
 1. **Would the client be glad to hear from the broker about this?** If it only serves the broker, leave it.
-2. **May the broker contact them?** A policy on file, or an application opened or sent back in the last 6 months, covers it; anyone else needs the
+2. **May the broker contact them?** A policy on file, or a quote page request or an application opened or sent back in the last 6 months, covers it; anyone else needs the
    broker's word that they agreed; an unsubscribe or a "no" is final. If not, it is for the broker to decide on,
    flagged, never an email you draft.
 3. **Is the evidence real and dated?** A guess is not an opportunity.

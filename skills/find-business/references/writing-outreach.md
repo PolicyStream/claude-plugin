@@ -5,6 +5,9 @@ is still possible: PolicyStream's own emails, person by person (`send_opportunit
 with its preview and a yes), or the batch email on the Opportunities page (one review, one Send). The writing advice
 below applies to any edit you make to those emails too.
 
+After `send_outreach`, tell the broker its `pace` line as written, including when it says emails will wait for the next
+sending window (that is normal, and nothing is lost).
+
 - Short. Plain text. One reason for writing, one easy next step (reply, or the broker's booking link if they have one
   in their profile).
 - Say why now, from the evidence: "you asked me in the spring to come back to you once you had moved into the new house".

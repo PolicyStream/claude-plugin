@@ -2,6 +2,8 @@
 
 Tools that send an email to a client: `send_quotes`, `send_application_link`, `send_reminder` and `request_documents`;
 where client management is switched on, `send_opportunity_email` (one person, or `what: "all"` for all of a person's reasons); and where Outreach is switched on, `send_outreach`. Without Outreach, a batch is PolicyStream's own emails person by person, or the batch email on the Opportunities page (one review, one Send).
+`send_outreach` returns a `pace` line: tell the broker what it says, as written, including
+when it says emails will wait for the next sending window. Waiting is normal, nothing is lost; don't promise a time it doesn't give.
 `start_application` prepares an application and sends nothing, and `send_quotes` with `draft` as true only saves.
 `mark_submitted_to_carrier` records that the advisor submitted the application to the insurer (it submits nothing
 itself and emails nobody). Two tools then record the insurer's decision:

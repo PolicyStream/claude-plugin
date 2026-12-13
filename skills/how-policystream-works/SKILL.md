@@ -121,8 +121,8 @@ For what an application contains and what the broker can add to it, read `refere
   example in the broker's inbox).
 - **The advisor advises.** You prepare; the licensed advisor recommends and decides. That includes which insurer,
   which product and how much coverage.
-- **Email consent (Canada's anti-spam law).** Clients with a policy on file, and people who opened or sent back an application in
-  the last 6 months, can be emailed: PolicyStream works that out by itself. Anyone else needs the broker to confirm they
+- **Email consent (Canada's anti-spam law).** Clients with a policy on file, and people who asked for a quote on the quote page or opened or sent back an
+  application in the last 6 months, can be emailed: PolicyStream works that out by itself. Anyone else needs the broker to confirm they
   agreed to hear from them by email (one tap in PolicyStream). A missed payment or lapse card's own email needs no
   consent. Anyone who unsubscribed or said no is never emailed, and that is final. When in doubt, ask the
   broker.

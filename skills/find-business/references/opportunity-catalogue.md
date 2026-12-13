@@ -9,13 +9,13 @@ Three sources. Say which one each item came from.
 | Application not finished by the client | Queue: days waiting, whether the link email arrived, whether the reminder went | After checking `case_status` (not before the automatic reminder has gone): `send_reminder` or a fresh link; a call if two reminders went unanswered |
 | Application submitted, waiting on the broker | Queue: ready for review | Tell the broker; it is theirs to submit |
 | Quote sent, no application | Queue and opportunity | A short follow-up; a fresh quote if prices are old |
-| Term renewal | Opportunity with the renewal date | Quote today's price; email or call |
+| Term renewal | Opportunity with the renewal date | Quote today's price; email it |
 | Age change soon (`age_change`) | Opportunity; `run_quote`'s `age_change` has the date | Say when rates go up; if the age just went up, offer the back-dated numbers (`backdate`) and leave the choice to the broker |
-| Conversion deadline | Opportunity; says when the date is an estimate | The broker verifies with the insurer first |
-| Lapsed or missed payment | Opportunity | A call from the broker, soon |
-| Coverage gap; no critical illness or disability on file | Opportunity; "not recorded" is not "doesn't have" | Ask before assuming; a review |
-| Spouse not covered; group or bank cover only; family changed | Opportunity | A review conversation |
-| Review overdue; no recent contact | Opportunity | A check-in; may end with "no change needed" |
+| Conversion deadline | Opportunity; says when the date is an estimate | The broker verifies the date with the insurer, then an email about converting |
+| Lapsed or missed payment | Opportunity | An email soon: about the payment, or to reinstate |
+| Coverage gap; no critical illness or disability on file | Opportunity; "not recorded" is not "doesn't have" | Ask before assuming; a quote by email (Send quote) where PolicyStream can price it, else an email about the gap |
+| Spouse not covered; group or bank cover only; family changed | Opportunity | An email offering a review |
+| Review overdue; no recent contact | Opportunity | An email to book a review; may end with "no change needed" |
 
 ## You find these in the broker's own email, calendar and files (`save_opportunity`)
 

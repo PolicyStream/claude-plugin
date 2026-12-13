@@ -39,5 +39,6 @@ weekly review for the detail.
 
 ## Scheduling it
 
-A line the broker can paste: "On the first working day of each month, give me my PolicyStream monthly review for
-last month, then look for new business."
+Not a schedule of its own: on the first working day of the month the morning brief is this review, after what needs
+the broker today, with Monday's points folded in when that day is a Monday. The one line to schedule is in the set-up
+guide's "Getting started".

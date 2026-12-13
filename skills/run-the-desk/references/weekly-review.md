@@ -12,7 +12,7 @@ workspace if they run the agency).
 1. `get_action_queue`: what needs them now, most pressing first. Each item has a reason, the record and the next step.
 2. `list_pipeline` with `include_closed: true`: what changed this week. Keep items whose date is in the last 7 days.
 3. `list_outstanding_requirements`: open applications and what each still needs.
-4. `list_tasks` with `due: "week"`, and `list_opportunities` (open ones).
+4. `list_tasks` with `due: "week"`, and `list_opportunities` (open ones; its `pool` is the total and the count by family and kind, as the Opportunities page shows them).
 5. If the broker wants it: `list_assistant_activity` for what assistants did for them this week.
 
 ## What to say, in this order
@@ -40,6 +40,5 @@ If nothing needs them, say so plainly: "Nothing is waiting on you in PolicyStrea
 
 ## Scheduling it
 
-The broker can ask their assistant to run this every week (for example Friday afternoon). Give them a line they can
-paste: "Every Friday at 3 pm, give me my PolicyStream weekly review: what moved, what's stuck, and my priorities for
-next week."
+Not a schedule of its own: on Fridays the morning brief is this review (the week so far), after what needs the broker
+today. The one line to schedule is in the set-up guide's "Getting started".

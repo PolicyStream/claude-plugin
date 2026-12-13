@@ -53,7 +53,7 @@ The instant quote page: on or off, the last part of its address, which carriers 
 carrier), which terms it offers and the starting one, the coverage slider (starting amount, lowest, highest, step),
 a short introduction, and whether insurer logos show.
 
-- Turning it on makes a public page: anyone with the address can get prices and leave their details as a lead.
-  Say so before the broker confirms.
+- Turning it on makes a public page: anyone with the address can get prices and leave their details as a lead
+  (it shows on the Opportunities page under Quote page leads). Say so before the broker confirms.
 - The page shows prices only. It never shows a needs analysis or advice.
 - Coverage runs from at least 100,000 to at most 5,000,000 dollars.

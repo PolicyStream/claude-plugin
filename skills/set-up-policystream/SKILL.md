@@ -1,6 +1,6 @@
 ---
 name: set-up-policystream
-description: Sets up PolicyStream for a Canadian life insurance broker from inside the assistant (business profile, logo, the advisor's own profile, emails and their wording, client documents, the instant quote page, notifications). Use when a broker has just connected PolicyStream or is new to the assistant (walk them through getting started, covering what it can do, email and calendar, setup, their book, scheduled routines), asks what is left to set up, or wants to change how PolicyStream is set up or worded.
+description: Sets up PolicyStream for a Canadian life insurance broker from inside the assistant (business profile, logo, the advisor's own profile, emails and their wording, client documents, the instant quote page, notifications). Use when a broker has just connected PolicyStream or is new to the assistant (walk them through getting started, covering what it can do, email and calendar, setup, their book, the scheduled daily brief), asks what is left to set up, or wants to change how PolicyStream is set up or worded.
 ---
 
 # Set up PolicyStream
@@ -14,7 +14,7 @@ When the broker has just connected PolicyStream, or setup is far from done, walk
 before anything else. That way they see everything the assistant can do instead of stopping at the first answer
 they get. Read `references/getting-started.md` and keep its checklist: what the assistant can do for them,
 connecting email and calendar, setting up PolicyStream (the steps below), bringing in their book, scheduling the
-routines, and one chat per routine. If the broker asks for something else on the way, help them, then end that reply
+brief (one run every weekday), and one chat for the brief. If the broker asks for something else on the way, help them, then end that reply
 with the next getting-started step. Don't drop the checklist, except for a step the broker said "no" or "later" to:
 that step is settled (the reference says how).
 
@@ -45,7 +45,7 @@ that step is settled (the reference says how).
    the whole new text before saving. Read `references/email-wording.md` and `references/client-documents.md` first.
 6. **Finish.** Call `get_setup_status` again and say what is done. Then name what only the broker can do, in
    PolicyStream itself: read `references/what-stays-in-the-app.md`. If this is part of getting started, go on to
-   its next step (bringing in the book, then scheduling the routines). Otherwise offer the next step: where client management is switched on
+   its next step (bringing in the book, then scheduling the brief). Otherwise offer the next step: where client management is switched on
    (`get_broker_context` shows it), finding the business already waiting in their book and inbox (the find-business
    guide); otherwise a first quote for a real client.
 

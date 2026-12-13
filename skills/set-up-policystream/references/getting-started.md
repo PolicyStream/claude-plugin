@@ -25,25 +25,23 @@ Check `get_broker_context` first: some steps are only for workspaces where clien
 4. **Bring in their book** (client management only). Their client and policy lists from their MGA, CRM or insurers,
    as in the find-business guide, "Bring in the book". Then, only with their yes and their email connected, offer to
    reconcile the book with their email, as the find-business guide's reconciling-with-email reference describes.
-5. **Schedule the routines.** This is the one place the routines are offered. Give the broker the lines below for
-   their workspace, in their own time zone. Where your assistant can schedule, set them up on a yes, with the
-   connectors each needs (PolicyStream, plus email and calendar only if they said yes in step 2). If it can't attach
-   them, say so plainly and tell the broker how to add them. Otherwise give the lines to paste.
-   With client management (add ", including carrier and client emails in my inbox" to the first line only if they
-   said yes to email in step 2):
-   - "Every weekday at 8 am, give me my PolicyStream brief: what needs me today."
-   - "Every Monday at 8 am, give me my PolicyStream business briefing."
-   - "Every Friday at 3 pm, give me my PolicyStream weekly review: what moved, what's stuck, and my priorities for next week."
-   - "On the first working day of each month, give me my PolicyStream monthly review for last month, then look for new business."
+5. **Schedule the brief.** This is the one place the brief is offered. One scheduled run a weekday, never two
+   (Philip 2026-12-12: Monday, Friday and the monthly review don't need a daily as well). Give the broker the line
+   below for their workspace, in their own time zone. Where your assistant can schedule, set it up on a yes, with the
+   connectors it needs (PolicyStream, plus email and calendar only if they said yes in step 2). If it can't attach
+   them, say so plainly and tell the broker how to add them. Otherwise give the line to paste.
+   With client management (add ", including carrier and client emails in my inbox" after "what needs me today" only
+   if they said yes to email in step 2):
+   - "Every weekday at 8 am, give me my PolicyStream brief: what needs me today; on Mondays my business briefing, on Fridays my week, on the first working day of the month my monthly review."
    Without client management, one line:
    - "Every weekday at 8 am, tell me what needs me today in PolicyStream."
    "First working day" means a weekday that isn't a holiday, never the 1st whatever day it falls on.
-6. **One chat per routine** (client management only). Do this together with step 5, not after it. Each routine
-   keeps one ongoing chat (the daily brief, the Monday briefing, the weekly review, the monthly review and finding
-   business), so the broker can scroll back through one kind of work and each run can say what changed since the
-   last one. Where your assistant can, create those chats and point each scheduled run at its own chat. Where every
-   run opens a new chat instead, say so plainly. Then suggest a PolicyStream project in Claude (or a folder in their
-   assistant) to keep the runs together.
+6. **One chat for the brief** (client management only). Do this together with step 5, not after it. The brief keeps
+   one ongoing chat, and finding business another, so the broker can scroll back through one kind of work and each
+   run can say what changed since the last one. Tell the broker that the separate chats per routine are now one chat
+   for the brief. Where your assistant can, create that chat and point the scheduled run at it. Where every run opens
+   a new chat instead, say so plainly. Then suggest a PolicyStream project in Claude (or a folder in their assistant)
+   to keep them together.
 
 ## How to run it
 

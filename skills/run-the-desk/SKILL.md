@@ -14,13 +14,17 @@ Bring your own context about the broker and how they like to work.
 ## Every day
 
 1. **What needs the broker.** Call `get_action_queue` (and `list_tasks` with `due` set to
-   `today` and `list_opportunities`). Say in a few lines what needs them today, most pressing first, with the client, the A- or Q- number
+   `today` and, where client management is switched on, `list_opportunities` with `view: "today"`, the Opportunities page's Today). Say in a few lines what needs them today, most pressing first, with the client, the A- or Q- number
    and how long it has waited. Each item names its next step. If nothing needs them, say so: that is a good answer. If their calendar is connected, add today's client meetings with a two- or three-line summary of each (see Before a meeting).
 2. **Their inbox, if it is connected and they said yes.** Look for carrier notices and client replies since the
    last brief. For each one: what happened, which client and application (`find_client`, then `case_status`; never
    match on a name alone), whether it really comes from the insurer, whether PolicyStream already shows it (the broker may have recorded it already: if so, say so and move on), and whether anything needs doing. Every carrier or MGA notice goes in the brief, even one you can't match to a case: those go under "Carrier notices I couldn't place", with the likely clients and the question which one it is. Read `references/reading-carrier-emails.md` before the first one.
 3. **Prepare every next step.** Each is ready and waits for a yes: a reminder, a fresh link, a request
-   for documents, a decision or a policy step to record, a note, a task. If there are more than about 25, group them by kind and start with the most pressing group.
+   for documents, a decision or a policy step to record, an email (email first, for every kind of opportunity; one
+   email covers all of a person's reasons; for many people, the Opportunities page's batch email, or `send_outreach`
+   where Outreach is switched on), a note, a task. If the pool shows people under Missing details and the
+   broker's email or files are connected, offer once to look for the missing details there, as the find-business guide
+   says (one numbered list of every change, then one yes). If there are more than about 25, group them by kind and start with the most pressing group.
 4. **Record what happened** with `add_note` and `create_task` once the broker has dealt with something. Don't add a
    task or a reminder for something already handled.
 
@@ -92,10 +96,19 @@ to ask. Read `references/meeting-prep.md`. If the calendar is connected, do this
 
 ## Monday, Friday and monthly
 
+One brief a day, never two (Philip 2026-12-12). The same morning run picks the day's shape, and every one opens with
+what needs the broker today (Every day, above):
+- on the first working day of the month, the monthly review;
+- otherwise on Monday, the business briefing;
+- otherwise on Friday, the week so far;
+- otherwise, the daily brief.
+When two apply (the first working day is a Monday), it is still one brief: the monthly review, with the Monday points
+folded in.
+
 - **Monday** (the business, not single cases): `list_pipeline`, `get_action_queue`, applications started this month
   against the broker's target. Say where the pipeline is thin (for example enough quotes, too few meetings) and the one thing that would help most this week. Then review what is stuck (above). Read `references/weekly-review.md`.
-- **Friday** (what got done): `list_assistant_activity` and the week's tasks (`list_tasks`): what moved, what you did,
-  what is still promised and not done.
+- **Friday** (the week so far): `list_assistant_activity` and the week's tasks (`list_tasks`): what moved, what you
+  did, what is still promised and not done, and next week's priorities. Read `references/weekly-review.md`.
 - **Monthly**, first working day: `get_impact_report` for last month, read
   `references/monthly-review.md`; then run find-business again over the book.
 
@@ -106,14 +119,14 @@ broker, then the business closest to done, then one review call.
 
 ## Scheduling
 
-Routines are offered once, in the set-up guide's "Getting started" (step 5 has the lines, the connectors each run
-needs, and what "first working day" means). Don't offer them again here. If the broker asks to schedule a routine,
-or your assistant's memory shows getting started never reached that step, use those same lines. Add ", including
-carrier and client emails in my inbox" to the daily brief's line only if the broker said yes to their email being
-read: a scheduled run can't see a yes given in another chat.
+The brief is offered once, in the set-up guide's "Getting started" (step 5 has the one line, the connectors it needs,
+and what "first working day" means): one run every weekday, never a second schedule for Monday, Friday or the month.
+Don't offer it again here. If the broker asks to schedule it, or your assistant's memory shows getting started never
+reached that step, use that same line. Add ", including carrier and client emails in my inbox" only if the broker
+said yes to their email being read: a scheduled run can't see a yes given in another chat.
 
 A scheduled run can look things up and prepare. Anything that needs the broker's yes waits until they are in the
-chat: say what is ready for approval at the top of the brief. Keep each routine in its own chat (the daily brief, the weekly review, finding business), so every thread stays short and the broker can scroll back through one kind of work. In Claude, a PolicyStream project keeps those chats together.
+chat: say what is ready for approval at the top of the brief. Keep the brief in one chat and finding business in another, so every thread stays short and the broker can scroll back through one kind of work. In Claude, a PolicyStream project keeps those chats together.
 
 Read `references/daily-brief.md` for the shape of the brief.
 

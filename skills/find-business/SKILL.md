@@ -13,6 +13,17 @@ Call `get_broker_context` first. It says who you work for and whether you can sa
 about the broker and what was done before; `list_opportunities` and `get_impact_report` show what is already there.
 Pick up from there; don't start again.
 
+**Open with the size of the pool** (where client management is switched on: `get_broker_context` shows
+`switched_on.client_management`). Everything the broker could sell is on one page in PolicyStream, Opportunities,
+sorted into five families of kinds: People waiting on you (quote page leads, quotes with no reply, quotes not sent
+yet, added by you), Renewals and deadlines, Coverage gaps, Keep in touch, and Your assistant found.
+`list_opportunities` returns the pool as `pool` and `get_broker_context` as `opportunities_pool`: the total and the
+count by family and kind, the same numbers the page shows. Start with one sentence: how many people could buy from
+them, then the three biggest kinds with their counts, all taken from the pool (the total counts people, each once; a kind counts its people too, but a family adds up its kinds, so someone in two kinds counts twice there). If
+`assistant_finds_not_confirmed` is more than zero, add "N of these are my own finds you haven't confirmed yet". If you
+mention the premium, call it estimated annual premium, never a sale or a commission. Then give what needs them today
+(`list_opportunities` with `view: "today"`), and tell them every kind has its own list on the Opportunities page.
+
 ## 1. What PolicyStream already knows
 
 1. `get_action_queue`: applications a client hasn't finished, applications ready for the broker, emails that didn't
@@ -37,23 +48,32 @@ For each find:
 - Is it still open? Did they buy elsewhere, say no, or already get an answer?
 - Who is it? `find_client`. Never match on a name alone: read `references/matching-people.md`.
 - Save it with `save_opportunity`: the kind, a one-line reason in plain words, and one to five lines of evidence with
-  where each was found and its date. It appears on the AI Assistant tab of the broker's Leads page, marked
-  Check first until the broker confirms it. Never a health detail, even if the email had one.
+  where each was found and its date. It appears on the broker's Opportunities page under Your assistant found,
+  marked Check first until the broker presses Looks right (Not right removes it, and the same kind of find for that client is then refused for a year: don't try again). Never a health detail, even if the email had one.
 
 `references/opportunity-catalogue.md` lists every kind of business to look for, what counts as evidence, what rules it
 out and the next step.
 
 ## 3. Put it in order and act
 
-1. One list of everything worth doing, most worth the broker's time first. If it runs past about 25, group it by kind and start with the first group. Read `references/scoring.md`. For each: the
-   client, why now, the evidence, and the next step already prepared.
-2. Prepare, then ask:
+1. The pool first (its total and the count by family and kind), then Today: the `view: "today"` rows, in
+   PolicyStream's own order (don't re-rank them; new quote page leads come first). Add anything urgent you found
+   yourself (section 2) with its reason, ordered as `references/scoring.md` says. For each: the person, why now, the
+   evidence, and the next step already prepared. Don't list the rest one by one: point the broker to the kind on the
+   Opportunities page, or go through one kind or family with them when they ask (`list_opportunities` with `kind` or
+   `family`). A card in Missing details can't be emailed or priced until the broker adds what's missing (`view:
+   "missing_details"`; each card says what). When there are any and the broker's email or files are connected, offer
+   to look for the missing details there (email addresses mostly; birth dates, policy numbers and phone numbers too):
+   read `references/filling-missing-details.md`.
+2. Email first: every kind of opportunity has an email as its next step (a missed payment, a lapse to reinstate, a
+   conversion, a review to book, as well as quotes and gaps). Prepare, then ask:
    - a fresh quote: `run_quote`, then `send_quotes` with `draft` so nothing goes out yet, with the product, amount and options the broker picks; never choose them yourself;
-   - PolicyStream's own email for that reason, or a quote email (term renewals, coverage gaps and critical illness only): `send_opportunity_email`;
+   - PolicyStream's own email for that reason, or a quote email (term renewals, coverage gaps and critical illness only): `send_opportunity_email`. Where the person has more than one reason, one email covers them all: `send_opportunity_email` with `what: "all"` (the card's Email all, a numbered paragraph for each reason, the most pressing first);
    - a batch of personal emails in the broker's voice, where the broker has Outreach: `find_outreach_clients`, then `send_outreach` (up to 100, one preview, one yes). Read `references/writing-outreach.md` and `references/consent-and-casl.md` first;
-   - a call the broker makes themselves: `create_task` with what to say;
+   - without Outreach, a batch is still possible: PolicyStream's own emails, person by person (`send_opportunity_email` with `what: "all"`, each with its preview and a yes), or point the broker to the batch email on the Opportunities page (Select all in a gap kind, then one review and one Send);
+   - only if the broker would rather call: `create_task` with what to say, and log the call afterwards with `update_opportunity` and `log_call`;
    - an application: `start_application` (hand over to how-policystream-works for the steps).
-3. After the broker acts, record it: `update_opportunity` (contacted, meeting, quoted, applied), `add_note`,
+3. After the broker acts, record it: `update_opportunity` (contacted, meeting, quoted, applied; `whole_person` to remind them about all of a person's reasons in a week or a month, or to mark the person not interested), `add_note`,
    `create_task` for the follow-up, on PolicyStream's standard timing (14 days for a quote, 5 for an application).
 4. A review may end with "no change needed". Say so and close it.
 
@@ -86,9 +106,15 @@ real numbers. Never invent a conversion rate or a number of hours saved.
 
 ## Rules that always apply
 
+- **Before saving any batch of changes you found** (details for Missing details, policies from email, anything for
+  more than one person): one numbered list, one line per person, what is being added and where it came from, then
+  what you couldn't find. Save nothing until the broker says yes. Never a health detail.
 - **Preview, then the broker's yes.** Everything a client would see is previewed in full first. One yes covers exactly what was previewed. Never confirm for them. Afterwards, say in a line or two what was added, changed or sent.
-- **Consent before contact.** Finding someone in an old email does not mean the broker may email them. PolicyStream
-  refuses a client with no consent or who unsubscribed; don't look for a way round it. Where Outreach is switched on, `record_consent` only on the broker's own word: show them the whole list with the reason for each client, and one yes records them all.
+- **Consent before contact.** Clients with a policy on file, and people who opened or sent back an application in the last 6 months,
+  can be emailed: PolicyStream covers them by itself. Anyone else needs the broker to confirm they agreed (the one tap
+  in PolicyStream, or `record_consent` where Outreach is switched on, only on the broker's own word: one numbered list,
+  one yes). Anyone who unsubscribed or said no is never emailed, and that is final. Finding someone in an old email
+  does not mean the broker may email them. Read `references/consent-and-casl.md`.
 - **The advisor advises.** Never call an insurer, product or amount best, recommended or right for a client. You
   order the broker's work, never insurers or plans.
 - **No health details.** Not in a reason, evidence, note, task or email. An earlier decline or rating is "an earlier

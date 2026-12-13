@@ -12,8 +12,9 @@
   (a lapse, a missed payment, a cancellation): say what it is and offer a task.
 - Then what needs them today, most pressing first, one line each: the client, the A- or Q- number, what is waiting,
   how long it has waited, and the next step.
-- Then today's client meetings if their calendar is connected: two or three lines each.
-- Past about 25 items, group them by kind (for example "8 quotes with no reply") and start with the most pressing group.
+- Then today's client meetings if their calendar is connected: the time and the client, then two or three lines each
+  on what they have, what is coming up and what was promised.
+- Past about 25 items, group them by kind, each group with its real count, and start with the most pressing group.
 
 ## What to leave out
 
@@ -28,20 +29,8 @@ Say it plainly: "Nothing needs you in PolicyStream today." That is a good answer
 
 ## On a schedule
 
-When the brief runs on a schedule with no one replying, look things up and prepare, but don't send, record or
-change anything: everything that needs a yes waits at the top of the brief until the broker is in the chat.
-
-## An example
-
-Ready for your yes: a reminder to Sam Lee (A-1042).
-
-Carrier notices I couldn't place:
-- UV Insurance, their number 4471203, in force on payment, Dec 10. Likely A-1029 Lena Roy (with UV 41 days) or A-1033
-  Mark Chen (with UV 22 days). Which client is this?
-
-1. A-1042, Sam Lee: hasn't finished the application, 9 days; the automatic reminder went on day 5 and arrived.
-   A reminder is ready.
-2. A-1037, Priya Shah: with the insurer 34 days, no decision. A task to ask the insurer for an update?
-3. Q-2210, Tom Martin: quote sent 15 days ago, no application. A short follow-up email?
-
-Today: 2 pm, review with Ana Gomez: two policies on file, a term renewal next spring, you promised a disability quote.
+One scheduled run every weekday, never a second one: on Mondays the brief is the business briefing, on Fridays the
+week so far, and on the first working day of the month the monthly review (run-the-desk, "Monday, Friday and
+monthly"), each after what needs the broker today. When the brief runs on a schedule with no one replying, look
+things up and prepare, but don't send, record or change anything: everything that needs a yes waits at the top of
+the brief until the broker is in the chat.

@@ -13,13 +13,15 @@ Call `get_broker_context` first. It says who you work for and whether you can sa
 about the broker and what was done before; `list_opportunities` and `get_impact_report` show what is already there.
 Pick up from there; don't start again.
 
-**Open with the size of the pool** (where client management is switched on: `get_broker_context` shows
-`switched_on.client_management`). Everything the broker could sell is on one page in PolicyStream, Opportunities,
-sorted into five families of kinds: People waiting on you (quote page leads, quotes with no reply, quotes not sent
-yet, added by you), Renewals and deadlines, Coverage gaps, Keep in touch, and Your assistant found.
+**Open with the size of the pool.** Everything the broker could sell to existing clients is on one page in
+PolicyStream, Opportunities, sorted into five types: Renewals and conversions, Coverage gaps, Reviews due, No contact
+in a while, and Quotes with no reply. People who aren't clients yet (instant quote page leads, quotes to them, people
+added by hand), people and companies, are on the Leads page instead: `list_leads` gives each one's stage (new, quoted,
+applying, with_insurer) and follow-up, and `list_opportunities` with `not_a_client_yet: true` their follow-up cards. `get_broker_context`
+gives their counts as `leads` (open, today, quote_page_leads): when `leads.today` is more than zero, say so first.
 `list_opportunities` returns the pool as `pool` and `get_broker_context` as `opportunities_pool`: the total and the
-count by family and kind, the same numbers the page shows. Start with one sentence: how many people could buy from
-them, then the three biggest kinds with their counts, all taken from the pool (the total counts people, each once; a kind counts its people too, but a family adds up its kinds, so someone in two kinds counts twice there). If
+count by type and kind, the same numbers the page shows. Start with one sentence: how many people could buy from
+them, then the three biggest kinds with their counts, all taken from the pool (the total counts people, each once; a kind counts its people too, but a type adds up its kinds, so someone in two kinds counts twice there). If
 `assistant_finds_not_confirmed` is more than zero, add "N of these are my own finds you haven't confirmed yet". If you
 mention the premium, call it estimated annual premium, never a sale or a commission. Then give what needs them today
 (`list_opportunities` with `view: "today"`), and tell them every kind has its own list on the Opportunities page.
@@ -48,19 +50,22 @@ For each find:
 - Is it still open? Did they buy elsewhere, say no, or already get an answer?
 - Who is it? `find_client`. Never match on a name alone: read `references/matching-people.md`.
 - Save it with `save_opportunity`: the kind, a one-line reason in plain words, and one to five lines of evidence with
-  where each was found and its date. It appears on the broker's Opportunities page under Your assistant found,
-  marked Check first until the broker presses Looks right (Not right removes it, and the same kind of find for that client is then refused for a year: don't try again). Never a health detail, even if the email had one.
+  where each was found and its date. It appears on the broker's Opportunities page under its type (a quote asked
+  for under Quotes with no reply, a life event under Coverage gaps, and so on; for someone who isn't a client yet, on
+  the Leads page) with a small Found by your assistant tag, marked Check first until the broker presses Looks right (Not right removes it, and the same kind of find for that client is then refused for a year: don't try again). Never a health detail, even if the email had one.
 
 `references/opportunity-catalogue.md` lists every kind of business to look for, what counts as evidence, what rules it
 out and the next step.
 
 ## 3. Put it in order and act
 
-1. The pool first (its total and the count by family and kind), then Today: the `view: "today"` rows, in
-   PolicyStream's own order (don't re-rank them; new quote page leads come first). Add anything urgent you found
+1. The pool first (its total and the count by type and kind), then Today: the `view: "today"` rows, in
+   PolicyStream's own order (don't re-rank them). Then the leads' Today (`view: "today"` with
+   `not_a_client_yet: true`), where new quote page leads come first, and from `list_leads` any lead whose follow-up is
+   overdue. Add anything urgent you found
    yourself (section 2) with its reason, ordered as `references/scoring.md` says. For each: the person, why now, the
    evidence, and the next step already prepared. Don't list the rest one by one: point the broker to the kind on the
-   Opportunities page, or go through one kind or family with them when they ask (`list_opportunities` with `kind` or
+   Opportunities page, or go through one kind or type with them when they ask (`list_opportunities` with `kind` or
    `family`). A card in Missing details can't be emailed or priced until the broker adds what's missing (`view:
    "missing_details"`; each card says what). When there are any and the broker's email or files are connected, offer
    to look for the missing details there (email addresses mostly; birth dates, policy numbers and phone numbers too):
@@ -112,7 +117,7 @@ real numbers. Never invent a conversion rate or a number of hours saved.
 - **Preview, then the broker's yes.** Everything a client would see is previewed in full first. One yes covers exactly what was previewed. Never confirm for them. Afterwards, say in a line or two what was added, changed or sent.
 - **Consent before contact.** Clients with a policy on file, and people who asked for a quote on the quote page or opened or sent back an application in the last 6 months,
   can be emailed: PolicyStream covers them by itself. Anyone else needs the broker to confirm they agreed (the one tap
-  in PolicyStream, or `record_consent` where Outreach is switched on, only on the broker's own word: one numbered list,
+  in PolicyStream, or `record_consent`, only on the broker's own word: one numbered list,
   one yes). Anyone who unsubscribed or said no is never emailed, and that is final. Finding someone in an old email
   does not mean the broker may email them. Read `references/consent-and-casl.md`.
 - **The advisor advises.** Never call an insurer, product or amount best, recommended or right for a client. You

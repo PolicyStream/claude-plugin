@@ -45,9 +45,9 @@ that step is settled (the reference says how).
    the whole new text before saving. Read `references/email-wording.md` and `references/client-documents.md` first.
 6. **Finish.** Call `get_setup_status` again and say what is done. Then name what only the broker can do, in
    PolicyStream itself: read `references/what-stays-in-the-app.md`. If this is part of getting started, go on to
-   its next step (bringing in the book, then scheduling the brief). Otherwise offer the next step: where client management is switched on
-   (`get_broker_context` shows it), finding the business already waiting in their book and inbox (the find-business
-   guide); otherwise a first quote for a real client.
+   its next step (bringing in the book, then scheduling the brief). Otherwise offer the next step: finding the business already waiting in
+   their book and inbox (the find-business guide); a first quote for a real client if client management is ever off
+   (`get_broker_context` shows it).
 
 `references/settings-map.md` lists every area, its fields, who may change it and what it affects.
 

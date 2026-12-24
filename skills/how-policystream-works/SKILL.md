@@ -72,12 +72,12 @@ Billing, the card, the team, sign-in security and installing Autofill are done i
    application or policy number if they have it). It submits nothing itself and doesn't email the client.
 7. **Decision.** When the insurer decides, `record_carrier_decision` records Approved, Approved with changes,
    Declined, Postponed or Not taken. Only record what the broker tells you or the insurer's own notice says, and
-   check `case_status` first: the broker may have recorded it already. Where client management is switched on,
+   check `case_status` first: the broker may have recorded it already.
    `record_policy_step` records the day an Approved policy was delivered.
 
 ## Client files, households and tasks
 
-These are there where client management is switched on for the workspace (`get_broker_context` shows it).
+Every workspace has these (client management). If `get_broker_context` ever shows it off, these tools aren't offered.
 
 - **Policies on file.** `get_client` lists the policies a client already has; check there first. Add one the broker
   tells you about with `add_policy_on_file`, or correct one with `update_policy_on_file`. Both preview first, and
@@ -94,17 +94,33 @@ These are there where client management is switched on for the workspace (`get_b
   title, priority or details, or cancels it, when the broker asks. Each saves at once; if the broker says one was a
   mistake, `undo_assistant_action` with the `action_id` in its answer cancels the task, or adds a new version of the
   note saying it was written in error (a note is never deleted).
-- **Opportunities.** One page in PolicyStream holds every possible sale, one card per person with every reason on
-  it. The list on the left: Today (new quote page leads nobody has contacted, follow-ups due today or overdue, and
-  real deadlines in the next 30 days), Everything, then five families with their kinds and a count (People waiting on
-  you, Renewals and deadlines, Coverage gaps, Keep in touch, Your assistant found), Missing details (cards that can't
-  be emailed or priced until something is added to the file), and Won and lost. Each card has a status (New,
+- **Contacts.** The Contacts page (it was Clients) lists everyone in tabs: Clients, Prospects, Former and Everyone,
+  people, companies or both. Each row has a status and a short line saying why ("2 policies in force", "Set by you",
+  "From your import"). PolicyStream works the status out: a policy in force, or one that ended under 2 years ago, makes
+  a client; policies that all ended over 2 years ago make a former client; the broker's own pick on the client file
+  wins over both. An imported prospect shows on Leads only once the broker confirms it. You never set a status: tell the
+  broker where to change it (the status on the client file). "Email a group" on Contacts picks the group; the email is
+  yours to write with `send_outreach` (its `audience`: clients, prospects, former or everyone).
+- **Opportunities and Leads.** The Opportunities page holds every possible sale with an existing client, one card per
+  person with every reason on it. The list on the left: Today (follow-ups due today or overdue, and real deadlines in
+  the next 30 days), Everything, then five types with a count (Renewals and conversions, Coverage gaps, Reviews due, No
+  contact in a while, Quotes with no reply; the first two have kinds inside), Missing details (cards that can't be
+  emailed or priced until something is added to the file), and Won and lost. A card the broker added, or one you
+  found, is under its own type. The Leads page is a page of its own: everyone who isn't a client yet, people and
+  companies, as a board or a list in five stages (New, Quoted, Applying, With the insurer, Won this month), each with its
+  source (instant quote page, quoted but not a client, added by the broker). It also has Today and Missing details for
+  leads, and Lost (leads closed without becoming a client); each lead's card has the same actions as an Opportunities
+  card (Email or Email all, Not now, Not interested, Log a call). PolicyStream works the stage out from what
+  happened (a saved quote, an application sent, the insurer's decision); nobody sets it, you included. `list_leads`
+  reads it. When a policy is placed the lead becomes a client in Contacts. Each Opportunities card has a status (New,
   Contacted, Quoted, Applied, Won, Lost) that moves by itself when an email, a logged call, a sent quote or a placed
   policy happens. "Not a client yet" marks people who aren't clients. Every kind's main action is an email ("Add email"
   when there's no email on file), and Email all covers every reason on the card. The "more" menu (three dots) beside it acts on the whole
-  person: remind in a week or a month, Not interested, and Log a call. `list_opportunities` reads the same list.
-- **Finds.** An opportunity you save with `save_opportunity` shows on the Opportunities page under Your assistant
-  found and on the client's file, Check first until the broker presses Looks right (Not right removes it, and PolicyStream
+  person: remind in a week or a month, Not interested, and Log a call. `list_opportunities` reads the same lists
+  (`not_a_client_yet: true` for the follow-up cards of people who aren't clients yet).
+- **Finds.** An opportunity you save with `save_opportunity` shows with a small Found by your assistant tag: for a
+  client, on the Opportunities page under its type; for someone who isn't a client yet (`not_a_client_yet: true`), on
+  the Leads page (its Today list when it's due), not on Opportunities. It's also on the person's file, Check first until the broker presses Looks right (Not right removes it, and PolicyStream
   then refuses that kind of find for that client for a year). To look for business, use the
   find-business guide; for the daily routine, run-the-desk.
 

@@ -12,7 +12,7 @@ workspace if they run the agency).
 1. `get_action_queue`: what needs them now, most pressing first. Each item has a reason, the record and the next step.
 2. `list_pipeline` with `include_closed: true`: what changed this week. Keep items whose date is in the last 7 days.
 3. `list_outstanding_requirements`: open applications and what each still needs.
-4. `list_tasks` with `due: "week"`, and `list_opportunities` (open ones; its `pool` is the total and the count by family and kind, as the Opportunities page shows them).
+4. `list_tasks` with `due: "week"`, and `list_opportunities` (open ones; its `pool` is the total and the count by type and kind, as the Opportunities page shows them; with `not_a_client_yet: true` the follow-up cards of people who aren't clients yet), and `list_leads` for the Leads page's stages (new, quoted, applying, with the insurer, won this month).
 5. If the broker wants it: `list_assistant_activity` for what assistants did for them this week.
 
 ## What to say, in this order

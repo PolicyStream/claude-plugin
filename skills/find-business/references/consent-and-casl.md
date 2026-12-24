@@ -30,8 +30,8 @@ Since 12 December 2026 most of it is automatic.
 - `list_opportunities` shows each card's `email`: whether the client can be emailed now and, if not, why (no email,
   no consent yet, unsubscribed). When consent is automatic it says which kind (an existing client, a quote page
   request, or a recent application).
-- Where Outreach is switched on, `find_outreach_clients` says the same for each client. Without it,
-  `list_opportunities` (each card's `email`) and `get_client` show it.
+- `find_outreach_clients` says the same for each client. If it isn't offered, `list_opportunities` (each card's
+  `email`) and `get_client` show it.
 - PolicyStream refuses to email someone it shouldn't. Don't route round it (for example by drafting the same message
   somewhere else for the broker to send).
 

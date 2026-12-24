@@ -14,15 +14,14 @@ Bring your own context about the broker and how they like to work.
 ## Every day
 
 1. **What needs the broker.** Call `get_action_queue` (and `list_tasks` with `due` set to
-   `today` and, where client management is switched on, `list_opportunities` with `view: "today"`, the Opportunities page's Today). Say in a few lines what needs them today, most pressing first, with the client, the A- or Q- number
+   `today`, and `list_opportunities` with `view: "today"`, the Opportunities page's Today). Say in a few lines what needs them today, most pressing first, with the client, the A- or Q- number
    and how long it has waited. Each item names its next step. If nothing needs them, say so: that is a good answer. If their calendar is connected, add today's client meetings with a two- or three-line summary of each (see Before a meeting).
 2. **Their inbox, if it is connected and they said yes.** Look for carrier notices and client replies since the
    last brief. For each one: what happened, which client and application (`find_client`, then `case_status`; never
-   match on a name alone), whether it really comes from the insurer, whether PolicyStream already shows it (the broker may have recorded it already: if so, say so and move on), and whether anything needs doing. Every carrier or MGA notice goes in the brief, even one you can't match to a case: those go under "Carrier notices I couldn't place", with the likely clients and the question which one it is. Read `references/reading-carrier-emails.md` before the first one.
+   match on a name alone), whether it really comes from the insurer, whether PolicyStream already shows it (the broker may have recorded it already: if so, say so and move on), and whether anything needs doing. Every carrier or MGA notice goes in the brief, even one you can't match to a case: those go under "Carrier notices I couldn't place", with the likely clients and the question which one it is. Read `references/reading-carrier-emails.md` before the first one. A client's reply to an email sent from PolicyStream arrives from "(the client's name) via PolicyStream" and is already saved on their file (`list_notes` shows it as a client reply, with the email it answers): don't add a note for it again. One that said only "stop" has already unsubscribed them from marketing emails; say so in the brief.
 3. **Prepare every next step.** Each is ready and waits for a yes: a reminder, a fresh link, a request
    for documents, a decision or a policy step to record, an email (email first, for every kind of opportunity; one
-   email covers all of a person's reasons; for many people, the Opportunities page's batch email, or `send_outreach`
-   where Outreach is switched on), a note, a task. If the pool shows people under Missing details and the
+   email covers all of a person's reasons; for many people, the Opportunities page's batch email, or `send_outreach`), a note, a task. If the pool shows people under Missing details and the
    broker's email or files are connected, offer once to look for the missing details there, as the find-business guide
    says (one numbered list of every change, then one yes). If there are more than about 25, group them by kind and start with the most pressing group.
 4. **Record what happened** with `add_note` and `create_task` once the broker has dealt with something. Don't add a

@@ -30,12 +30,18 @@ Four skills (plain text instructions, no scripts) and one MCP server reference:
 ## What it runs, sends and fetches
 
 The skills run nothing. All data goes only to the PolicyStream MCP server above, over HTTPS, after you sign in, and
-only for the requests you make. Anything that saves or sends something in PolicyStream asks for your approval first.
-The plugin contains no keys and reads no credentials from your computer.
+only for the requests you make. Anything that saves or sends something in PolicyStream asks for your approval first:
+Claude shows you a preview, and nothing reaches a client until you say yes. Claude never answers health questions for
+a client and never recommends an insurer or product: advice stays with you, the licensed advisor. The plugin contains
+no hooks, scripts, programs or keys, and reads no credentials from your computer.
+
+Marketing emails go only to clients with consent on file (given, or implied by a policy, a recent quote request or an application, as Canada's anti-spam law allows), and every marketing email honours unsubscribes.
 
 ## Privacy and support
 
-- Privacy policy: https://policystream.ca/privacy/
+- How to connect an AI assistant: https://www.policystream.ca/ai/
+- Privacy policy: https://www.policystream.ca/privacy/
+- Terms: https://www.policystream.ca/terms/
 - Support: support@policystream.ca
 
 ## About this repository

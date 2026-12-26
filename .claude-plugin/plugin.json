@@ -6,9 +6,9 @@
   "author": {
     "name": "PolicyStream",
     "email": "support@policystream.ca",
-    "url": "https://policystream.ca"
+    "url": "https://www.policystream.ca/"
   },
-  "homepage": "https://policystream.ca",
+  "homepage": "https://www.policystream.ca/",
   "repository": "https://github.com/PolicyStream/claude-plugin",
   "license": "SEE LICENSE IN LICENSE",
   "icon": "./.claude-plugin/icon.png",
